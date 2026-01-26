@@ -54,20 +54,19 @@ const elements = {
     homeBtn: document.getElementById('home-btn')
 };
 
-// ========== CURSOR TRACKING ==========
+//cursor tracking and mode selection
 document.addEventListener('mousemove', (e) => {
     elements.crosshair.style.left = e.clientX - 10 + 'px';
     elements.crosshair.style.top = e.clientY - 10 + 'px';
 });
 
-// ========== MODE SELECTION ==========
 document.querySelectorAll('.mode-card').forEach(card => {
     card.addEventListener('click', () => {
         startMode(card.dataset.mode);
     });
 });
 
-// ========== NAVIGATION ==========
+
 elements.backBtn.addEventListener('click', returnToHome);
 elements.homeBtn.addEventListener('click', returnToHome);
 elements.retryBtn.addEventListener('click', () => {
