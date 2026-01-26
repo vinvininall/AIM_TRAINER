@@ -92,7 +92,7 @@ function resetGameState() {
     appState.score = 0;
     appState.hits = 0;
     appState.misses = 0;
-    appState.timeLeft = 60;
+    appState.timeLeft = 60; //CHANGE TIME TO 30 FOR RECORDING.
     appState.gameActive = false;
     appState.targets = [];
     appState.lastSpawnTime = 0;
@@ -100,7 +100,7 @@ function resetGameState() {
     updateHUD();
 }
 
-// ========== COUNTDOWN ==========
+//this part for the countdown
 function startCountdown() {
     let count = 3;
     const countdownEl = document.createElement('div');
@@ -120,7 +120,7 @@ function startCountdown() {
     }, 1000);
 }
 
-// ========== GAME LOOP ==========
+//looping game
 function startGame() {
     appState.gameActive = true;
     const config = modeConfigs[appState.currentMode];
@@ -151,7 +151,7 @@ function startGame() {
     spawnLoop();
 }
 
-// ========== TARGET MANAGEMENT ==========
+//targets
 function spawnTarget() {
     const config = modeConfigs[appState.currentMode];
     const rect = elements.playArea.getBoundingClientRect();
